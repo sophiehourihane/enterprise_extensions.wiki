@@ -11,7 +11,7 @@ What you will need before we start is
 1) A pickle file containing your pulsars. An example is linked: TODO  
 2) A json noise dictionary defining your white noise parameters. One can be obtained here: TODO
 
-### Simplest example: make a `model_2a` config file
+### `model_2a` config file 
 
 The simplest use of `enterprise_pipe` is to simply store configurations for `enterprise_extensions`. The config is very simple, it contains paths to your pickled pulsars, noise dictionary, and the configurations for different models.  
 
@@ -50,4 +50,23 @@ params.update_from_file('model_2a.ini')
 pta = params.create_pta_object_from_signals()
 
 ```
+
+#### Test yourself: Make a `model_3a` config file and compare the likelihood value to those from `xxx`
+
+
+### Add a continuous wave to a `model_2a` PTA
+
+The beauty of `enterprise_pipe` is that it is easy to add different models together 
+WARNING: There is currently (12/05/22) a caveat that all pulsars will have the same model applied to them
+
+We are going to start with the same `model_2a` [config](#model_2a-config-file) that we had before but we are going to add on a `CWSignal`. Those experienced with enterprise know that the class CWSignal takes in a waveform as an argument. How are we going to store that in the config? 
+
+Another problem is that those functions have no type hints! How are we going to handle that?
+#### Adding type hints to functions that have none 
+How we get around type-hints is we can call the python function `eval` which converts strings into python code. Using the `model_2a` [config](#model_2a-config-file) we can equivalently write it as: 
+```
+ 
+```
+
+ 
 
